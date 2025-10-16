@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eCommercify - Sign Up</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="signup-container" style="display: flex;">
+    <div class="signup-card">
+      <h1 class="login-logo">eCommercify</h1>
+      <p class="login-subtitle">Create your account</p>
+      
+      <div id="signup-error" class="login-error"></div>
+      <div id="signup-success" class="login-success" style="display: none;">
+        Account created successfully! <a href="index.html">Go to login</a>
+      </div>
+      
+      <form id="signup-form" class="login-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" placeholder="Enter your first name" required>
+          </div>
+          <div class="form-group">
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" placeholder="Enter your last name" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="Enter your phone number" required>
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" placeholder="Create a password" required>
+        </div>
+        <div class="form-group">
+          <label for="confirm-signup-password">Confirm Password</label>
+          <input type="password" id="confirm-signup-password" placeholder="Confirm your password" required>
+        </div>
+        <button type="submit" class="login-button">Create Account</button>
+        <button type="button" class="login-button back-to-login" onclick="window.location.href='index.html'">Back to Login</button>
+      </form>
+    </div>
+  </div>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const signupForm = document.getElementById('signup-form');
+      const signupError = document.getElementById('signup-error');
+      const signupSuccess = document.getElementById('signup-success');
+      
+      signupForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const firstName = document.getElementById('first-name').value;
+        const lastName = document.getElementById('last-name').value;
+        const email = document.getElementById('signup-email').value;
+        const phone = document.getElementById('phone').value;
+        const password = document.getElementById('signup-password').value;
+        const confirmPassword = document.getElementById('confirm-signup-password').value;
+        
+        // Reset errors
+        signupError.style.display = 'none';
+        
+        // Validate form
+        if (password !== confirmPassword) {
+          signupError.textContent = 'Passwords do not match';
+          signupError.style.display = 'block';
+          return;
+        }
+        
+        // In a real application, we would send this data to the server
+        // For the demo, we'll just show a success message
+        
+        // Create a new user object to send to the server
+        const userData = {
+          firstName,
+          lastName,
+          email,
+          phone,
+          password
+        };
+        
+        // Simulate API request (in a real app, use fetch() to send to server)
+        console.log('Sending user data:', userData);
+        
+        // Show succes  s message (this would normally be in the fetch .then() block)
+        signupSuccess.style.display = 'block';
+        signupForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>
